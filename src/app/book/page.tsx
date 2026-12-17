@@ -1,6 +1,7 @@
 import { BookingForm } from "@/components/booking-form";
 import { getSettings } from "@/lib/settings";
 import type { Metadata } from "next";
+import { ArrowUpRight, Flower2 } from "lucide-react";
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
   return {
@@ -31,7 +32,7 @@ export default async function Book({
             : `I reply during ${s.workingHours}.`}
         </p>
         <div className="booking-details">
-          <span>✳</span>
+          <span><Flower2 size={25} strokeWidth={1.5} aria-hidden="true" /></span>
           <div>
             <b>Based in {s.serviceAreas.join(", ")}</b>
             <small>Travel options can be discussed for your event.</small>
@@ -59,7 +60,7 @@ export default async function Book({
             className="button button-dark"
             href={`https://wa.me/${s.whatsapp}?text=${encodeURIComponent(s.whatsappMessage || "")}`}
           >
-            Chat on WhatsApp ↗
+            Chat on WhatsApp <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </div>
       )}

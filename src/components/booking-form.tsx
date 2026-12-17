@@ -99,7 +99,7 @@ export function BookingForm({
     const body: Record<string, unknown> = { ...parsed.data };
     const files = Array.from(fileInput.current?.files || []);
     setRequestSummary(
-      `Hi ${artistName}, I just sent a ${values.type} request. ${[values.occasion, values.preferred_date, values.package, values.design].filter(Boolean).join(" · ")}.`,
+      `Hi ${artistName}, I just sent a ${values.type} request. ${[values.occasion, values.preferred_date, values.package, values.design].filter(Boolean).join("  /  ")}.`,
     );
     try {
       if (files.length) {
@@ -289,13 +289,13 @@ export function BookingForm({
         <select {...register("budget")} defaultValue="">
           <option value="">Prefer to discuss</option>
           <option>Under PKR 5,000</option>
-          <option>PKR 5,000–15,000</option>
-          <option>PKR 15,000–30,000</option>
+          <option>PKR 5,000-15,000</option>
+          <option>PKR 15,000-30,000</option>
           <option>PKR 30,000+</option>
         </select>
       </label>
       <label>
-        REFERENCE IMAGES <small>OPTIONAL · UP TO 3, 5 MB EACH</small>
+        REFERENCE IMAGES <small>OPTIONAL  /  UP TO 3, 5 MB EACH</small>
         <input
           ref={fileInput}
           type="file"
@@ -321,7 +321,7 @@ export function BookingForm({
         <textarea
           {...register("message")}
           rows={4}
-          placeholder="Your ideas, timing or anything else I should know…"
+          placeholder="Your ideas, timing or anything else I should know..."
         />
       </label>
       <input
@@ -346,7 +346,7 @@ export function BookingForm({
         </>
       )}
       <button className="button button-dark submit-button" disabled={busy}>
-        {busy ? "Sending…" : "Send my request"}
+        {busy ? "Sending..." : "Send my request"}
         <ArrowUpRight size={16} />
       </button>
       <span className="form-footnote">

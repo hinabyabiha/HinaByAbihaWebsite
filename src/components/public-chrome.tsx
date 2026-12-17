@@ -2,6 +2,7 @@
 import { usePathname } from "next/navigation";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { MessageCircle } from "lucide-react";
 import type { SiteSettings } from "@/lib/settings";
 export function PublicChrome({
   settings,
@@ -22,7 +23,7 @@ export function PublicChrome({
         href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(settings.whatsappMessage || settings.tagline)}`}
         aria-label={`Chat with ${settings.artistName} on WhatsApp`}
       >
-        ✳
+        <MessageCircle size={23} aria-hidden="true" />
       </a>
     </>
   );

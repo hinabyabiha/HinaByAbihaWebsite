@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, Flower2 } from "lucide-react";
 import type { SiteSettings } from "@/lib/settings";
 
 export function Header({ settings }: { settings: SiteSettings }) {
@@ -26,9 +26,7 @@ export function Header({ settings }: { settings: SiteSettings }) {
           />
         ) : (
           <>
-            <span className="logo-mark" aria-hidden="true">
-              ❋
-            </span>
+            <span className="logo-mark" aria-hidden="true"><Flower2 size={23} strokeWidth={1.5} /></span>
             <span>
               {settings.businessName}
               <small>{settings.brandDescription || settings.tagline}</small>

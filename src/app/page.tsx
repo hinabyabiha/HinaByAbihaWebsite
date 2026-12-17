@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Flower2, Quote, Star } from "lucide-react";
 import { getSettings } from "@/lib/settings";
 import {
   getPublicCategories,
@@ -19,6 +19,8 @@ export default async function Home() {
     getPublicFaqs(),
     getPublicTestimonials(),
   ]);
+  const backupWorkImage =
+    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85";
   const works = designs
     .filter((d) => d.is_featured)
     .slice(0, 3)
@@ -29,7 +31,7 @@ export default async function Home() {
         d.thumbnail_url ||
         [
           "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1000&q=85",
-          "https://images.unsplash.com/photo-1610173826608-bd1d4d4c3b5f?auto=format&fit=crop&w=1000&q=85",
+          backupWorkImage,
           "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85",
         ][i],
       shape: i === 1 ? "round" : "arch",
@@ -38,7 +40,7 @@ export default async function Home() {
   const placeholderWorks = [
     {
       title: "The bridal story",
-      type: "BRIDAL · INDO-ARABIC",
+      type: "BRIDAL  /  INDO-ARABIC",
       image:
         "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1000&q=85",
       shape: "arch",
@@ -46,7 +48,7 @@ export default async function Home() {
     },
     {
       title: "Little celebrations",
-      type: "FESTIVE · MINIMAL",
+      type: "FESTIVE  /  MINIMAL",
       image:
         "https://images.unsplash.com/photo-1610173826608-bd1d4d4c3b5f?auto=format&fit=crop&w=1000&q=85",
       shape: "round",
@@ -54,7 +56,7 @@ export default async function Home() {
     },
     {
       title: "Made for her moment",
-      type: "BRIDAL · DETAIL",
+      type: "BRIDAL  /  DETAIL",
       image:
         "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85",
       shape: "arch",
@@ -63,7 +65,7 @@ export default async function Home() {
   ];
   const featuredWorks = works.length ? works : placeholderWorks;
   const hours = s.workingHours.match(
-    /(\d{1,2}:\d{2})\s*(AM|PM)\s*(?:to|–|-|—)\s*(\d{1,2}:\d{2})\s*(AM|PM)/i,
+    /(\d{1,2}:\d{2})\s*(AM|PM)\s*(?:to|-)\s*(\d{1,2}:\d{2})\s*(AM|PM)/i,
   );
   const to24 = (time: string, ampm: string) => {
     let h = Number(time.split(":")[0]);
@@ -117,7 +119,7 @@ export default async function Home() {
             </Link>
           </div>
           <div className="hero-proof">
-            <span className="proof-flower">✳</span>
+            <span className="proof-flower" aria-hidden="true"><Flower2 size={27} strokeWidth={1.4} /></span>
             <span>
               {s.highlights?.[1] || s.tagline}
               <br />
@@ -152,12 +154,12 @@ export default async function Home() {
               </defs>
               <text>
                 <textPath href="#circle">
-                  {s.businessName.toUpperCase()} · {s.tagline.toUpperCase()}{" "}
-                  ·{" "}
+                  {s.businessName.toUpperCase()}  /  {s.tagline.toUpperCase()}{" "}
+                   / {" "}
                 </textPath>
               </text>
             </svg>
-            <span>✳</span>
+            <span aria-hidden="true"><Flower2 size={20} strokeWidth={1.4} /></span>
           </div>
           <div className="hero-note">
             {s.artistName}
@@ -166,20 +168,20 @@ export default async function Home() {
           </div>
         </div>
         <div className="hero-bottom">
-          <span>{s.serviceAreas.join(" · ").toUpperCase()}</span>
+          <span>{s.serviceAreas.join("  /  ").toUpperCase()}</span>
           <a href="#work">
             <ArrowDown size={15} /> SCROLL TO EXPLORE
           </a>
         </div>
       </section>
       <section className="intro-band">
-        <span>✳</span>
+        <span aria-hidden="true"><Flower2 size={20} strokeWidth={1.4} /></span>
         <p>
           Every line has a feeling.
           <br />
           <em>Every hand tells a story.</em>
         </p>
-        <span>✳</span>
+        <span aria-hidden="true"><Flower2 size={20} strokeWidth={1.4} /></span>
       </section>
       <section className="section work-section" id="work">
         <div className="section-heading">
@@ -204,7 +206,9 @@ export default async function Home() {
                 className="work-image"
                 role="img"
                 aria-label={work.title}
-                style={{ backgroundImage: `url('${work.image}')` }}
+                style={{
+                  backgroundImage: `url('${work.image}'), url('${backupWorkImage}')`,
+                }}
               >
                 <span className="work-number">0{i + 1}</span>
                 <span className="work-arrow">
@@ -245,14 +249,14 @@ export default async function Home() {
         />
         <div className="experience-copy">
           <span className="eyebrow">
-            {s.artistName} · {s.yearsExperience} YEARS OF EXPERIENCE
+            {s.artistName}  /  {s.yearsExperience} YEARS OF EXPERIENCE
           </span>
           <h2>{s.highlights?.[0] || s.tagline}</h2>
           <p>{s.about}</p>
           <Link className="button button-outline" href="/#about">
             About {s.artistName} <ArrowUpRight size={16} />
           </Link>
-          <span className="experience-doodle">❋</span>
+          <span className="experience-doodle" aria-hidden="true"><Flower2 size={220} strokeWidth={0.8} /></span>
         </div>
       </section>
       <section className="steps-section">
@@ -328,13 +332,13 @@ export default async function Home() {
         </section>
       )}
       <section className="quote-section" id="about">
-        <div className="quote-mark">“</div>
+        <div className="quote-mark"><Quote size={50} strokeWidth={1.1} aria-hidden="true" /></div>
         <blockquote>{s.about}</blockquote>
         <div className="quote-credit">
           <span className="credit-line" /> {s.artistName}, the hands behind{" "}
           {s.businessName}
         </div>
-        <span className="quote-flower">❋</span>
+        <span className="quote-flower" aria-hidden="true"><Flower2 size={180} strokeWidth={0.8} /></span>
       </section>
       {reviews.length > 0 && (
         <section className="review-section">
@@ -345,8 +349,8 @@ export default async function Home() {
           <div className="review-grid">
             {reviews.slice(0, 3).map((r) => (
               <article key={r.id}>
-                <span>{"★".repeat(r.rating || 5)}</span>
-                <blockquote>“{r.text}”</blockquote>
+                <span className="review-rating" aria-label={`${r.rating || 5} out of 5 stars`}>{Array.from({ length: Math.min(5, r.rating || 5) }, (_, i) => <Star key={i} size={15} fill="currentColor" aria-hidden="true" />)}</span>
+                <blockquote>{r.text}</blockquote>
                 <b>{r.name}</b>
               </article>
             ))}
@@ -380,7 +384,7 @@ export default async function Home() {
         <Link className="button button-cream" href="/book">
           Let&apos;s make it happen <ArrowUpRight size={16} />
         </Link>
-        <div className="banner-flower">✳</div>
+        <div className="banner-flower" aria-hidden="true"><Flower2 size={250} strokeWidth={0.8} /></div>
       </section>
     </>
   );

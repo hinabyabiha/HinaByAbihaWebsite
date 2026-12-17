@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Search } from "lucide-react";
+import { ArrowUpRight, Search, Flower2 } from "lucide-react";
 import { getPublicCategories, getPublicDesigns } from "@/lib/public-data";
 import { getSettings } from "@/lib/settings";
 export async function generateMetadata(): Promise<Metadata> {
@@ -91,7 +91,7 @@ export default async function Gallery({
         </div>
       ) : (
         <div className="public-empty">
-          <span>✳</span>
+          <span><Flower2 size={28} strokeWidth={1.5} aria-hidden="true" /></span>
           <h2>
             {params.q || params.category
               ? "No designs matched just yet."
@@ -100,7 +100,7 @@ export default async function Gallery({
           <p>
             {params.q || params.category
               ? "Try a different word or category."
-              : "Abiha’s published designs will bloom here soon."}
+              : "Abiha's published designs will bloom here soon."}
           </p>
         </div>
       )}

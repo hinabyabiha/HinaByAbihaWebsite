@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowUpRight, Flower2 } from "lucide-react";
 import type { SiteSettings } from "@/lib/settings";
 export function Footer({ settings }: { settings: SiteSettings }) {
   const socials = [
@@ -25,9 +26,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
             />
           ) : (
             <>
-              <span className="logo-mark" aria-hidden="true">
-                ❋
-              </span>
+              <span className="logo-mark" aria-hidden="true"><Flower2 size={23} strokeWidth={1.5} /></span>
               <span>
                 {settings.businessName}
                 <small>{settings.tagline}</small>
@@ -41,18 +40,18 @@ export function Footer({ settings }: { settings: SiteSettings }) {
         <span className="eyebrow">FIND ME</span>
         {socials.map(([name, url]) => (
           <a key={name} href={url} target="_blank" rel="noreferrer">
-            {name} ↗
+            {name} <ArrowUpRight size={13} aria-hidden="true" />
           </a>
         ))}
         <a
           href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(settings.whatsappMessage || "")}`}
         >
-          WhatsApp ↗
+          WhatsApp <ArrowUpRight size={13} aria-hidden="true" />
         </a>
       </div>
       <div>
         <span className="eyebrow">VISIT & CONNECT</span>
-        <p>{settings.serviceAreas.join(" · ")}</p>
+        <p>{settings.serviceAreas.join(", ")}</p>
         <p>{settings.workingHours}</p>
         <a href={`mailto:${settings.email}`}>{settings.email}</a>
         {settings.phone && (
@@ -64,7 +63,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
         <Link href="/terms">Terms</Link>
       </div>
       <div className="footer-bottom">
-        © {new Date().getFullYear()} {settings.businessName}.{" "}
+        Copyright {new Date().getFullYear()} {settings.businessName}.{" "}
         {settings.serviceAreas[0] || ""}
       </div>
     </footer>

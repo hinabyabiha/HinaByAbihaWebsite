@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, Flower2 } from "lucide-react";
 import { getSettings } from "@/lib/settings";
 import { getPublicAddons, getPublicPackages } from "@/lib/public-data";
 export const metadata: Metadata = {
@@ -67,7 +67,7 @@ export default async function Packages() {
                 <a
                   href={`https://wa.me/${s.whatsapp}?text=${encodeURIComponent(`Hi ${s.artistName}, could you tell me more about the ${p.name} package?`)}`}
                 >
-                  Ask on WhatsApp ↗
+                  Ask on WhatsApp <ArrowUpRight size={13} aria-hidden="true" />
                 </a>
               </div>
             </article>
@@ -75,11 +75,11 @@ export default async function Packages() {
         </div>
       ) : (
         <div className="public-empty">
-          <span>✳</span>
+          <span><Flower2 size={28} strokeWidth={1.5} aria-hidden="true" /></span>
           <h2>Packages are being prepared.</h2>
           <p>Send a note to talk through a custom design and price.</p>
           <Link className="button button-dark" href="/book">
-            Ask for a quote ↗
+            Ask for a quote <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
         </div>
       )}

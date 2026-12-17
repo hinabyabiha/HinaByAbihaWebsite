@@ -19,7 +19,7 @@ Stack: Next.js 16 App Router, TypeScript, Tailwind CSS, Supabase, Framer Motion,
 - [~] 12. README and final QA (docs updated; live integration and mobile checks remain)
 
 ## Current step
-Admin reliability and final QA. Added a server-side owner guard to every private admin page in addition to Proxy. Diagnosed the live admin table denials as missing PostgreSQL grants and added a follow-up migration. Repaired mojibake in public landing-page ornaments. The project tables exist, but the grants migration still needs to be run in Supabase.
+Admin reliability and final QA. Added a server-side owner guard to every private admin page in addition to Proxy. Diagnosed the live admin table denials as missing PostgreSQL grants and added a follow-up migration. Increased public and admin text sizes, replaced public decorative text glyphs with icons, added a second-layer image fallback for homepage design cards, and aligned the three featured cards vertically.
 
 ## Next steps
 1. Run `supabase/migrations/002_table_privileges.sql` in the connected Supabase SQL Editor to grant the needed table access.
@@ -36,6 +36,9 @@ Admin reliability and final QA. Added a server-side owner guard to every private
 - Supabase's current `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY` names are supported alongside the legacy names. Only URL/publishable values are exposed to the browser bundle.
 - The `unsafe-eval` CSP source is added only in development for React/Next debugging; production CSP stays without it.
 - Design form no longer asks for short description, tags, manual sort order or slug. Design and category slugs are generated from their title/name on the server, with a suffix when needed to keep links unique. The design card summary is derived from its full description.
+- Public fallback design cards layer a known working image behind each thumbnail so a missing/broken thumbnail does not leave a blank card.
+- Homepage featured design cards no longer stagger the center card downward.
+- Text sizes were raised across public and admin interfaces; ornamental marks use Lucide SVG icons instead of text glyphs.
 - IP throttling uses process memory; it must move to a shared store before multi-instance production deployment.
 - Sample prices are placeholders, designs start as drafts, and sample testimonials remain hidden.
 
@@ -75,17 +78,17 @@ Admin reliability and final QA. Added a server-side owner guard to every private
 - Required env: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` (or legacy equivalents), `ADMIN_EMAIL`, `NEXT_PUBLIC_SITE_URL`. Optional integrations: Turnstile keys, CallMeBot phone/key, Resend key and sender; see `.env.example`.
 
 ## Verification
-- `npm run typecheck`: passed after admin/Supabase changes.
+- `npm run typecheck`: passed after the typography, icon and image fallback changes.
 - `npm test`: passed, 8 tests in 4 files.
 - `npm run lint`: passed with no warnings after JSX apostrophe fixes.
-- `npm run build`: passed after the grants migration and public-site character repairs; sandboxed build logged outbound Supabase `EACCES` fetch warnings while rendering fallback content.
+- `npm run build`: passed after the typography, icon and image fallback changes; sandboxed build logged outbound Supabase `EACCES` fetch warnings while rendering fallback content.
 - Read-only Supabase queries reached the configured project and returned `42501` for all sampled tables, confirming the missing-grants issue.
 - Public landing-page mojibake sequences were repaired; a source scan found no remaining mojibake marker codepoints.
 - Production route smoke check for `/admin` without a session emitted a redirect to `/admin/login`.
 - `npm audit`: 0 vulnerabilities after Vitest 5.1.2 and Zod 4.6.7 upgrades.
 
 ## Last updated
-2026-12-17 21:46 Asia/Karachi
+2026-12-17 22:14 Asia/Karachi
 
 
 
