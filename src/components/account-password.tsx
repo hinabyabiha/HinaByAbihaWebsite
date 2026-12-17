@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import { createBrowserClient } from "@supabase/ssr";
 export function AccountPassword() {
@@ -24,7 +24,7 @@ export function AccountPassword() {
   }
   return (
     <section className="settings-section">
-      <span className="eyebrow">08 — ACCOUNT</span>
+      <span className="eyebrow">08 - ACCOUNT</span>
       <div className="settings-grid">
         <label>
           New password
@@ -42,7 +42,7 @@ export function AccountPassword() {
             disabled={busy || pw.length < 10}
             onClick={() => void change()}
           >
-            {busy ? "Updating…" : "Change password"}
+            {busy ? "Updating..." : "Change password"}
           </button>
           <span role="status">{message}</span>
         </div>

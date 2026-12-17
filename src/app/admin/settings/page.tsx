@@ -1,7 +1,9 @@
 import { getSettings } from "@/lib/settings";
 import { SettingsEditor } from "@/components/settings-editor";
 import Link from "next/link";
+import { requireAdmin } from "@/lib/require-admin";
 export default async function AdminSettings() {
+  await requireAdmin();
   return (
     <div className="admin-content">
       <div className="admin-title">
@@ -11,7 +13,7 @@ export default async function AdminSettings() {
           <p>One thoughtful edit updates your details across the site.</p>
         </div>
         <Link className="button button-outline" href="/">
-          View live site ↗
+          View live site 
         </Link>
       </div>
       <SettingsEditor settings={await getSettings()} />

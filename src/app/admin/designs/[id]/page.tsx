@@ -2,11 +2,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAdminSupabase } from "@/lib/supabase-admin";
 import { DesignImageManager } from "@/components/design-image-manager";
+import { requireAdmin } from "@/lib/require-admin";
 export default async function ManageDesignImages({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireAdmin();
   const { id } = await params;
   const db = getAdminSupabase();
   if (!db) notFound();

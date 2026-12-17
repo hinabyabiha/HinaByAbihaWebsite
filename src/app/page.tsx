@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { getSettings } from "@/lib/settings";
 import {
@@ -38,7 +38,7 @@ export default async function Home() {
   const placeholderWorks = [
     {
       title: "The bridal story",
-      type: "BRIDAL Â· INDO-ARABIC",
+      type: "BRIDAL · INDO-ARABIC",
       image:
         "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1000&q=85",
       shape: "arch",
@@ -46,7 +46,7 @@ export default async function Home() {
     },
     {
       title: "Little celebrations",
-      type: "FESTIVE Â· MINIMAL",
+      type: "FESTIVE · MINIMAL",
       image:
         "https://images.unsplash.com/photo-1610173826608-bd1d4d4c3b5f?auto=format&fit=crop&w=1000&q=85",
       shape: "round",
@@ -54,7 +54,7 @@ export default async function Home() {
     },
     {
       title: "Made for her moment",
-      type: "BRIDAL Â· DETAIL",
+      type: "BRIDAL · DETAIL",
       image:
         "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85",
       shape: "arch",
@@ -63,7 +63,7 @@ export default async function Home() {
   ];
   const featuredWorks = works.length ? works : placeholderWorks;
   const hours = s.workingHours.match(
-    /(\d{1,2}:\d{2})\s*(AM|PM)\s*(?:to|â€“|-|â€”)\s*(\d{1,2}:\d{2})\s*(AM|PM)/i,
+    /(\d{1,2}:\d{2})\s*(AM|PM)\s*(?:to|–|-|—)\s*(\d{1,2}:\d{2})\s*(AM|PM)/i,
   );
   const to24 = (time: string, ampm: string) => {
     let h = Number(time.split(":")[0]);
@@ -117,7 +117,7 @@ export default async function Home() {
             </Link>
           </div>
           <div className="hero-proof">
-            <span className="proof-flower">âœ³</span>
+            <span className="proof-flower">✳</span>
             <span>
               {s.highlights?.[1] || s.tagline}
               <br />
@@ -152,12 +152,12 @@ export default async function Home() {
               </defs>
               <text>
                 <textPath href="#circle">
-                  {s.businessName.toUpperCase()} Â· {s.tagline.toUpperCase()}{" "}
-                  Â·{" "}
+                  {s.businessName.toUpperCase()} · {s.tagline.toUpperCase()}{" "}
+                  ·{" "}
                 </textPath>
               </text>
             </svg>
-            <span>âœ³</span>
+            <span>✳</span>
           </div>
           <div className="hero-note">
             {s.artistName}
@@ -166,20 +166,20 @@ export default async function Home() {
           </div>
         </div>
         <div className="hero-bottom">
-          <span>{s.serviceAreas.join(" Â· ").toUpperCase()}</span>
+          <span>{s.serviceAreas.join(" · ").toUpperCase()}</span>
           <a href="#work">
             <ArrowDown size={15} /> SCROLL TO EXPLORE
           </a>
         </div>
       </section>
       <section className="intro-band">
-        <span>âœ³</span>
+        <span>✳</span>
         <p>
           Every line has a feeling.
           <br />
           <em>Every hand tells a story.</em>
         </p>
-        <span>âœ³</span>
+        <span>✳</span>
       </section>
       <section className="section work-section" id="work">
         <div className="section-heading">
@@ -245,14 +245,14 @@ export default async function Home() {
         />
         <div className="experience-copy">
           <span className="eyebrow">
-            {s.artistName} Â· {s.yearsExperience} YEARS OF EXPERIENCE
+            {s.artistName} · {s.yearsExperience} YEARS OF EXPERIENCE
           </span>
           <h2>{s.highlights?.[0] || s.tagline}</h2>
           <p>{s.about}</p>
           <Link className="button button-outline" href="/#about">
             About {s.artistName} <ArrowUpRight size={16} />
           </Link>
-          <span className="experience-doodle">â‹</span>
+          <span className="experience-doodle">❋</span>
         </div>
       </section>
       <section className="steps-section">
@@ -328,13 +328,13 @@ export default async function Home() {
         </section>
       )}
       <section className="quote-section" id="about">
-        <div className="quote-mark">â€œ</div>
+        <div className="quote-mark">“</div>
         <blockquote>{s.about}</blockquote>
         <div className="quote-credit">
           <span className="credit-line" /> {s.artistName}, the hands behind{" "}
           {s.businessName}
         </div>
-        <span className="quote-flower">â‹</span>
+        <span className="quote-flower">❋</span>
       </section>
       {reviews.length > 0 && (
         <section className="review-section">
@@ -345,8 +345,8 @@ export default async function Home() {
           <div className="review-grid">
             {reviews.slice(0, 3).map((r) => (
               <article key={r.id}>
-                <span>{"â˜…".repeat(r.rating || 5)}</span>
-                <blockquote>â€œ{r.text}â€</blockquote>
+                <span>{"★".repeat(r.rating || 5)}</span>
+                <blockquote>“{r.text}”</blockquote>
                 <b>{r.name}</b>
               </article>
             ))}
@@ -380,7 +380,7 @@ export default async function Home() {
         <Link className="button button-cream" href="/book">
           Let&apos;s make it happen <ArrowUpRight size={16} />
         </Link>
-        <div className="banner-flower">âœ³</div>
+        <div className="banner-flower">✳</div>
       </section>
     </>
   );

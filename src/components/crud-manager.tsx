@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useCallback, useEffect, useState } from "react";
 import { ImagePlus, LoaderCircle, Plus, Save, Trash2, X } from "lucide-react";
 import type { AdminResource } from "@/lib/admin-resource";
@@ -22,11 +22,8 @@ type Field = {
 const fields: Record<AdminResource, Field[]> = {
   designs: [
     { key: "title", label: "Title", required: true },
-    { key: "slug", label: "Page slug", required: true },
-    { key: "short_description", label: "Short description" },
     { key: "description", label: "Full description", kind: "textarea" },
     { key: "category_id", label: "Category", kind: "select", options: [] },
-    { key: "tags", label: "Tags (comma separated)", kind: "list" },
     { key: "thumbnail_url", label: "Cover image", kind: "image" },
     {
       key: "status",
@@ -35,7 +32,6 @@ const fields: Record<AdminResource, Field[]> = {
       options: ["draft", "published"],
     },
     { key: "is_featured", label: "Feature on homepage", kind: "boolean" },
-    { key: "sort_order", label: "Sort order", kind: "number" },
   ],
   packages: [
     { key: "name", label: "Package name", required: true },
@@ -58,7 +54,6 @@ const fields: Record<AdminResource, Field[]> = {
   ],
   categories: [
     { key: "name", label: "Category name", required: true },
-    { key: "slug", label: "Slug", required: true },
     { key: "sort_order", label: "Sort order", kind: "number" },
   ],
   package_addons: [
@@ -71,7 +66,7 @@ const fields: Record<AdminResource, Field[]> = {
   testimonials: [
     { key: "name", label: "Customer name", required: true },
     { key: "text", label: "Review", kind: "textarea", required: true },
-    { key: "rating", label: "Rating (1â€“5)", kind: "number" },
+    { key: "rating", label: "Rating (1 to 5)", kind: "number" },
     { key: "photo_url", label: "Photo", kind: "image" },
     { key: "is_visible", label: "Show publicly", kind: "boolean" },
     { key: "sort_order", label: "Sort order", kind: "number" },
@@ -264,7 +259,7 @@ export function CrudManager({
   async function remove(item: Item) {
     if (
       !window.confirm(
-        `Delete â€œ${String(item.title || item.name || item.question || item.date)}â€? This cannot be undone.`,
+        `Delete "${String(item.title || item.name || item.question || item.date)}"? This cannot be undone.`,
       )
     )
       return;
@@ -405,7 +400,7 @@ export function CrudManager({
           <b>
             {storage
               ? `${(storage.bytes / 1024 / 1024).toFixed(1)} MB`
-              : "Loading…"}
+              : "Loading..."}
           </b>
           <small>
             {storage
@@ -420,10 +415,10 @@ export function CrudManager({
         </p>
       )}
       {loading ? (
-        <div className="crud-empty">Loading your {title.toLowerCase()}â€¦</div>
+        <div className="crud-empty">Loading your {title.toLowerCase()}...</div>
       ) : items.length === 0 ? (
         <div className="crud-empty">
-          <span>âœ³</span>
+          <span aria-hidden="true">+</span>
           <h2>No {title.toLowerCase()} yet</h2>
           <p>Add the first record to get started.</p>
         </div>
@@ -538,7 +533,7 @@ export function CrudManager({
               </button>
               <button className="button button-dark" disabled={saving}>
                 {saving ? (
-                  "Savingâ€¦"
+                  "Saving..."
                 ) : (
                   <>
                     <Save size={14} /> Save changes

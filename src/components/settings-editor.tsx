@@ -78,7 +78,7 @@ export function SettingsEditor({ settings }: { settings: SiteSettings }) {
     setNotice("Image uploaded. Save changes to publish it.");
   }
   async function testChannel(channel: "whatsapp" | "email") {
-    setTest((v) => ({ ...v, [channel]: "Sending test…" }));
+    setTest((v) => ({ ...v, [channel]: "Sending test..." }));
     try {
       const res = await fetch("/api/admin/notifications/test", {
         method: "POST",
@@ -149,7 +149,7 @@ export function SettingsEditor({ settings }: { settings: SiteSettings }) {
   return (
     <form className="settings-form" onSubmit={save}>
       <div className="settings-section">
-        <span className="eyebrow">01 – BRAND & HERO</span>
+        <span className="eyebrow">01 - BRAND & HERO</span>
         <div className="settings-grid">
           {input("businessName", "Business name")}
           {input("tagline", "Tagline")}
@@ -162,7 +162,7 @@ export function SettingsEditor({ settings }: { settings: SiteSettings }) {
         </div>
       </div>
       <div className="settings-section">
-        <span className="eyebrow">02 – ABOUT THE ARTIST</span>
+        <span className="eyebrow">02 - ABOUT THE ARTIST</span>
         <div className="settings-grid">
           {input("artistName", "Artist name")}
           {input("yearsExperience", "Years of experience", { type: "number" })}
@@ -172,7 +172,7 @@ export function SettingsEditor({ settings }: { settings: SiteSettings }) {
         </div>
       </div>
       <div className="settings-section">
-        <span className="eyebrow">03 – CONTACT & SOCIAL</span>
+        <span className="eyebrow">03 - CONTACT & SOCIAL</span>
         <div className="settings-grid">
           {input("whatsapp", "WhatsApp number", {
             help: "International digits only, no + sign",
@@ -190,7 +190,7 @@ export function SettingsEditor({ settings }: { settings: SiteSettings }) {
         </div>
       </div>
       <div className="settings-section">
-        <span className="eyebrow">04 – BUSINESS DETAILS</span>
+        <span className="eyebrow">04 - BUSINESS DETAILS</span>
         <div className="settings-grid">
           {input("serviceAreas", "Service areas", {
             help: "Separate locations with commas",
@@ -202,7 +202,7 @@ export function SettingsEditor({ settings }: { settings: SiteSettings }) {
         </div>
       </div>
       <div className="settings-section">
-        <span className="eyebrow">05 – BOOKINGS & POLICY</span>
+        <span className="eyebrow">05 - BOOKINGS & POLICY</span>
         <div className="settings-grid">
           {toggle("acceptingBookings", "Accepting booking requests")}
           {input("minimumNoticeDays", "Minimum days notice", {
@@ -213,7 +213,7 @@ export function SettingsEditor({ settings }: { settings: SiteSettings }) {
         </div>
       </div>
       <div className="settings-section">
-        <span className="eyebrow">06 – NOTIFICATIONS</span>
+        <span className="eyebrow">06 - NOTIFICATIONS</span>
         <div className="settings-grid">
           {toggle("notifyWhatsApp", "Send owner WhatsApp alerts")}
           {toggle("notifyOwnerEmail", "Send owner email alerts")}
@@ -239,7 +239,7 @@ export function SettingsEditor({ settings }: { settings: SiteSettings }) {
         </div>
       </div>
       <div className="settings-section">
-        <span className="eyebrow">07 – SEARCH & SHARING</span>
+        <span className="eyebrow">07 - SEARCH & SHARING</span>
         <div className="settings-grid">
           {input("siteTitle", "Default site title")}
           {input("shareImage", "Social share image", { upload: true })}
@@ -257,7 +257,7 @@ export function SettingsEditor({ settings }: { settings: SiteSettings }) {
         </span>
         <button className="button button-dark" disabled={busy || !dirty}>
           {busy ? (
-            "Saving…"
+            "Saving..."
           ) : (
             <>
               <Save size={14} /> Save changes

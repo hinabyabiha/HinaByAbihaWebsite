@@ -1,4 +1,4 @@
-﻿export type SiteSettings = {
+export type SiteSettings = {
   businessName: string;
   artistName: string;
   tagline: string;
@@ -54,7 +54,7 @@ export const defaults: SiteSettings = {
   email: "hinabyabiha@gmail.com",
   instagram: "@hinabyabiha",
   serviceAreas: ["Sahiwal", "Harappa", "Surrounding areas"],
-  workingHours: "10:00 AM â€“ 8:00 PM daily",
+  workingHours: "10:00 AM – 8:00 PM daily",
   currency: "PKR",
   acceptingBookings: true,
   policyNote:

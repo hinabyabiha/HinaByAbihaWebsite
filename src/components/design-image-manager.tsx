@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, ImagePlus, Trash2 } from "lucide-react";
 import Image from "next/image";
@@ -139,11 +139,11 @@ export function DesignImageManager({
       <div className="crud-toolbar">
         <div>
           <span className="eyebrow">DESIGN PHOTOGRAPHS</span>
-          <p>{items.length} images · images are compressed before upload</p>
+          <p>{items.length} images / images are compressed before upload</p>
         </div>
         <label className="button button-dark">
           <ImagePlus size={15} />
-          {busy ? "Uploading…" : "Add images"}
+          {busy ? "Uploading..." : "Add images"}
           <input
             type="file"
             accept="image/jpeg,image/png,image/webp"

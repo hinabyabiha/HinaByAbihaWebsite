@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import type { SetAllCookies } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { getSupabasePublishableKey, getSupabaseUrl } from "@/lib/supabase-env";
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -9,8 +10,8 @@ export async function proxy(request: NextRequest) {
     "/admin/forgot-password",
     "/admin/reset-password",
   ].includes(request.nextUrl.pathname);
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url = getSupabaseUrl();
+  const key = getSupabasePublishableKey();
   const admin = process.env.ADMIN_EMAIL?.toLowerCase();
   if (!url || !key || !admin) {
     if (request.nextUrl.pathname.startsWith("/admin") && !publicAuthRoute)

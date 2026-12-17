@@ -1,5 +1,7 @@
 import { CrudManager } from "@/components/crud-manager";
-export default function Addons() {
+import { requireAdmin } from "@/lib/require-admin";
+export default async function Addons() {
+  await requireAdmin();
   return (
     <div className="admin-content">
       <div className="admin-title">

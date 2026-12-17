@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import { createBrowserClient } from "@supabase/ssr";
 import Link from "next/link";
@@ -52,7 +52,7 @@ export default function ForgotPassword() {
           />
         </label>
         <button className="button button-dark" disabled={busy}>
-          {busy ? "Sending…" : "Send reset link"}
+          {busy ? "Sending..." : "Send reset link"}
         </button>
         {message && <p role="status">{message}</p>}
         <Link href="/admin/login">Back to sign in</Link>

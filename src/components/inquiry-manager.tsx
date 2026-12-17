@@ -250,10 +250,10 @@ export function InquiryManager() {
       </div>
       {message && <p className="crud-message">{message}</p>}
       {loading ? (
-        <div className="crud-empty">Loading requests…</div>
+        <div className="crud-empty">Loading requests...</div>
       ) : filtered.length === 0 ? (
         <div className="crud-empty">
-          <span>✳</span>
+          <span>+</span>
           <h2>No requests to show</h2>
           <p>Requests received from the booking form will appear here.</p>
         </div>
@@ -273,7 +273,7 @@ export function InquiryManager() {
                 <span className="inquiry-summary">
                   <b>{i.name}</b>
                   <small>
-                    {i.type} · {i.occasion || "Occasion not specified"} ·{" "}
+                    {i.type} / {i.occasion || "Occasion not specified"} /{" "}
                     {new Date(i.created_at).toLocaleString()}
                   </small>
                 </span>
@@ -294,7 +294,7 @@ export function InquiryManager() {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      WhatsApp ↗
+                      WhatsApp 
                     </a>
                   </p>
                   <p>
@@ -319,7 +319,7 @@ export function InquiryManager() {
                   </p>
                   <p>
                     <b>Group & coverage</b>
-                    {i.people_count || "—"} people ·{" "}
+                    {i.people_count || "-"} people /{" "}
                     {i.coverage || "Not specified"}
                   </p>
                   <p>
@@ -364,7 +364,7 @@ export function InquiryManager() {
                       onClick={() => void retryNotifications(i)}
                     >
                       <RefreshCw size={13} />{" "}
-                      {retrying === i.id ? "Retrying…" : "Retry unsent alerts"}
+                      {retrying === i.id ? "Retrying..." : "Retry unsent alerts"}
                     </button>
                   )}
                 </div>

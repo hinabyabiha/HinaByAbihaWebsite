@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { getAdminSupabase } from "@/lib/supabase-admin";
 import { getSettings } from "@/lib/settings";
+import { requireAdmin } from "@/lib/require-admin";
 export default async function AdminDashboard() {
+  await requireAdmin();
   const db = getAdminSupabase();
   const settings = await getSettings();
   let inquiries: {
@@ -50,33 +52,33 @@ export default async function AdminDashboard() {
         <div>
           <span className="eyebrow">YOUR STUDIO, AT A GLANCE</span>
           <h1>Good day, {settings.artistName}.</h1>
-          <p>Here’s what’s happening with your little corner of the world.</p>
+          <p>Here&apos;s what&apos;s happening with your little corner of the world.</p>
         </div>
         <Link className="button button-dark" href="/admin/settings">
-          Edit your site <span>↗</span>
+          Edit your site <span></span>
         </Link>
       </div>
       <div className="admin-stats">
         <Link href="/admin/inquiries">
           <span>NEW REQUESTS</span>
           <b>{newRequests}</b>
-          <small>See all inquiries →</small>
+          <small>See all inquiries </small>
         </Link>
         <Link href="/admin/availability">
           <span>THIS WEEK</span>
           <b>{bookingsThisWeek}</b>
-          <small>Manage availability →</small>
+          <small>Manage availability </small>
         </Link>
         <Link href="/admin/designs">
           <span>DESIGNS</span>
           <b>{total}</b>
-          <small>Manage your gallery →</small>
+          <small>Manage your gallery </small>
         </Link>
       </div>
       <section className="admin-panel">
         <div className="admin-panel-head">
           <h2>Recent requests</h2>
-          <Link href="/admin/inquiries">View all →</Link>
+          <Link href="/admin/inquiries">View all </Link>
         </div>
         {inquiries.length ? (
           inquiries.map((i) => (
@@ -85,7 +87,7 @@ export default async function AdminDashboard() {
               <div>
                 <b>{i.name}</b>
                 <small>
-                  {i.type} · {i.occasion || "Occasion to discuss"}
+                  {i.type} / {i.occasion || "Occasion to discuss"}
                 </small>
               </div>
               <span>{new Date(i.created_at).toLocaleDateString()}</span>
@@ -94,19 +96,19 @@ export default async function AdminDashboard() {
           ))
         ) : (
           <div className="admin-empty">
-            <span>✳</span>
+            <span>+</span>
             <h3>Your next lovely request will appear here.</h3>
             <p>
-              When someone sends an appointment request, you’ll find it here.
+              When someone sends an appointment request, you&apos;ll find it here.
             </p>
-            <Link href="/admin/settings">Finish setting up your studio →</Link>
+            <Link href="/admin/settings">Finish setting up your studio </Link>
           </div>
         )}
       </section>
       <div className="admin-quick">
-        <Link href="/admin/designs">＋ Add a design</Link>
-        <Link href="/admin/packages">＋ Edit your packages</Link>
-        <Link href="/admin/settings">✳ Update your story</Link>
+        <Link href="/admin/designs">+ Add a design</Link>
+        <Link href="/admin/packages">+ Edit your packages</Link>
+        <Link href="/admin/settings">+ Update your story</Link>
       </div>
     </div>
   );

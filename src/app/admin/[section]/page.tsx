@@ -4,13 +4,14 @@ import { CrudManager } from "@/components/crud-manager";
 import type { AdminResource } from "@/lib/admin-resource";
 import { getAdminSupabase } from "@/lib/supabase-admin";
 import { AvailabilityCalendar } from "@/components/availability-calendar";
+import { requireAdmin } from "@/lib/require-admin";
 const sections: Record<
   string,
   { title: string; intro: string; resource: AdminResource }
 > = {
   designs: {
     title: "Designs",
-    intro: "Add, edit and publish the work you’re proud to share.",
+    intro: "Add, edit and publish the work you're proud to share.",
     resource: "designs",
   },
   packages: {
@@ -44,6 +45,7 @@ export default async function AdminSection({
 }: {
   params: Promise<{ section: string }>;
 }) {
+  await requireAdmin();
   const { section } = await params;
   const config = sections[section];
   if (!config) notFound();
@@ -102,7 +104,7 @@ export default async function AdminSection({
         </div>
         {section === "packages" && (
           <Link className="button button-outline" href="/admin/addons">
-            Manage add-ons ↗
+            Manage add-ons 
           </Link>
         )}
       </div>

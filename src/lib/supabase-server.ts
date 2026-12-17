@@ -1,10 +1,11 @@
 import { createServerClient } from "@supabase/ssr";
 import type { SetAllCookies } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { getSupabasePublishableKey, getSupabaseUrl } from "@/lib/supabase-env";
 export async function getSupabaseServer() {
   const jar = await cookies();
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url = getSupabaseUrl();
+  const key = getSupabasePublishableKey();
   if (!url || !key) return null;
   return createServerClient(url, key, {
     cookies: {

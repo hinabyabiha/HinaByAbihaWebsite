@@ -148,7 +148,7 @@ export function AvailabilityCalendar({
         {selectedBlock && (
           <p className="calendar-block-note">
             Unavailable
-            {selectedBlock.reason ? ` · ${selectedBlock.reason}` : ""}
+            {selectedBlock.reason ? ` / ${selectedBlock.reason}` : ""}
           </p>
         )}
         {selectedBookings.length ? (
@@ -163,7 +163,7 @@ export function AvailabilityCalendar({
                   booking.location,
                 ]
                   .filter(Boolean)
-                  .join(" · ") || "Confirmed appointment"}
+                  .join(" / ") || "Confirmed appointment"}
               </span>
             </article>
           ))

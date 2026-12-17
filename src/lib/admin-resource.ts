@@ -5,16 +5,12 @@ export const resources = {
     tag: "designs",
     fields: [
       "title",
-      "slug",
-      "short_description",
       "description",
       "category_id",
-      "tags",
       "thumbnail_url",
       "thumbnail_storage_path",
       "status",
       "is_featured",
-      "sort_order",
     ] as const,
     schema: z.object({
       title: z.string().min(2).max(120),
@@ -23,15 +19,14 @@ export const resources = {
         .min(2)
         .max(140)
         .regex(/^[a-z0-9-]+$/),
+      // Generated from the long description; kept off the editor form.
       short_description: z.string().max(300).optional(),
       description: z.string().max(5000).optional(),
       category_id: z.string().uuid().nullable().optional(),
-      tags: z.array(z.string().max(40)).max(20).optional(),
       thumbnail_url: z.string().url().nullable().optional(),
       thumbnail_storage_path: z.string().max(500).nullable().optional(),
       status: z.enum(["draft", "published"]).optional(),
       is_featured: z.boolean().optional(),
-      sort_order: z.coerce.number().int().optional(),
     }),
   },
   packages: {
@@ -67,7 +62,7 @@ export const resources = {
   categories: {
     table: "categories",
     tag: "categories",
-    fields: ["name", "slug", "sort_order"] as const,
+    fields: ["name", "sort_order"] as const,
     schema: z.object({
       name: z.string().min(2).max(80),
       slug: z

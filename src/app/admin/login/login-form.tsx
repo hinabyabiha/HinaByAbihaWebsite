@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createBrowserClient } from "@supabase/ssr";
 import Link from "next/link";
+import { Leaf } from "lucide-react";
 export function LoginForm({
   businessName,
 }: {
@@ -36,12 +37,13 @@ export function LoginForm({
       setBusy(false);
       return;
     }
-    router.push("/admin");
+    router.replace("/admin");
+    router.refresh();
   }
   return (
     <main className="login-page">
       <Link className="wordmark" href="/">
-        <span className="logo-mark">❋</span>
+        <span className="logo-mark"><Leaf size={19} aria-hidden="true" /></span>
         <span>
           {businessName}
           <small>OWNER STUDIO</small>
@@ -81,12 +83,12 @@ export function LoginForm({
           />
         </label>
         <button className="button button-dark" disabled={busy}>
-          {busy ? "Signing in…" : "Sign in"}
+          {busy ? "Signing in..." : "Sign in"}
         </button>
         <Link href="/admin/forgot-password">Forgot password?</Link>
       </form>
       <Link href="/" className="text-link">
-        ← Back to the website
+         Back to the website
       </Link>
     </main>
   );

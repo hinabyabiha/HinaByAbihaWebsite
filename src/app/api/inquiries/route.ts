@@ -4,6 +4,7 @@ import { inquirySchema } from "@/lib/inquiry-schema";
 import { getAdminSupabase } from "@/lib/supabase-admin";
 import { getSettings } from "@/lib/settings";
 import { settleNotificationJobs } from "@/lib/notification-jobs";
+import { getSupabaseSecretKey } from "@/lib/supabase-env";
 
 export const runtime = "nodejs";
 const requests = new Map<string, number[]>();
@@ -91,7 +92,7 @@ export async function POST(req: NextRequest) {
     );
   const ipHash = createHash("sha256")
     .update(
-      `${process.env.IP_HASH_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY}:${ip}`,
+      `${process.env.IP_HASH_SECRET || getSupabaseSecretKey() || "local-dev"}:${ip}`,
     )
     .digest("hex");
   if (input.preferred_date) {

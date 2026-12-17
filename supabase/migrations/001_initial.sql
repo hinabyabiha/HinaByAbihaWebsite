@@ -51,4 +51,11 @@ create policy "public view design files" on storage.objects for select to anon, 
 create policy "owner uploads design files" on storage.objects for insert to authenticated with check (bucket_id='designs' and public.is_owner());
 create policy "owner edits design files" on storage.objects for all to authenticated using (bucket_id in ('designs','inquiry-refs') and public.is_owner()) with check (bucket_id in ('designs','inquiry-refs') and public.is_owner());
 
+-- Explicit grants accompany RLS policies; RLS alone does not grant table access.
+grant usage on schema public to anon, authenticated, service_role;
+grant select on table public.categories, public.designs, public.design_images, public.packages, public.package_addons, public.testimonials, public.faqs to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant all privileges on all tables in schema public to service_role;
+grant usage, select on all sequences in schema public to service_role;
+
 

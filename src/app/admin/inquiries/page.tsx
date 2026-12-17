@@ -1,5 +1,7 @@
 import { InquiryManager } from "@/components/inquiry-manager";
-export default function InquiriesPage() {
+import { requireAdmin } from "@/lib/require-admin";
+export default async function InquiriesPage() {
+  await requireAdmin();
   return (
     <div className="admin-content">
       <div className="admin-title">

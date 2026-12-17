@@ -14,7 +14,7 @@ Without Supabase credentials, public pages render from safe seed-matching defaul
 ## Supabase setup
 
 1. Create a free Supabase project and choose a region near the artist's clients.
-2. In **Project Settings → API**, copy Project URL, anon key and service role key into `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY`. The service role key must never be put in a public variable or shared.
+2. In **Project Settings → API**, copy the Project URL and publishable key into `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`, and the secret key into `SUPABASE_SECRET_KEY`. The app also accepts the older `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` names. The publishable key is intended for browser use; the secret key must remain server-only and must never be shared.
 3. In **SQL Editor**, run `supabase/migrations/001_initial.sql`, followed by `supabase/seed.sql`.
 4. In **Authentication → Users**, create the single owner account with `hinabyabiha@gmail.com` and a strong password. Under **Authentication → Providers → Email**, turn off public sign-ups. Set `ADMIN_EMAIL` to the same exact address.
 5. The migration creates public `designs` and private `inquiry-refs` buckets. Confirm both are listed under Storage. Admin uploads and customer reference uploads go through server routes; the reference bucket is private.
@@ -60,7 +60,7 @@ For a custom domain, connect it in the hosting provider, follow its DNS instruct
 ## Owner panel guide
 
 - **Overview:** new request count, confirmed bookings this week, design count, and recent inquiries.
-- **Designs:** add/edit/delete draft or published designs, choose a cover image, category, tags and featured status. Images are compressed before upload. Use **Images** on a design to add, remove and reorder photographs. The designs manager shows total storage used in the public `designs` bucket.
+- **Designs:** add/edit/delete draft or published designs with a title, optional slug (generated from the title), full description, category, cover image and featured status. The short card description is generated from the full description. Images are compressed before upload. Use **Images** on a design to add, remove and reorder photographs. The designs manager shows total storage used in the public `designs` bucket.
 - **Inquiries:** inspect submitted details and signed private reference images, search by name/phone, filter by status/type/package/date range, export CSV, update status, add private notes, set a quote, mark read and delete. The notification row shows each channel's status and **Retry unsent alerts** retries channels that have not succeeded.
 - **Packages:** create/edit/delete all public package fields, set visibility/home feature, price, duration, badge and included items. Use **Manage add-ons** for add-ons. Change sort order using the sort-order number; drag reorder and live preview are not included.
 - **Availability:** use the calendar to review confirmed appointments and blocked dates. Select a day to see appointment details. Add or remove blocked dates and private reasons below the calendar; the public form checks blocked days and minimum notice.

@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { getSupabaseServer } from "@/lib/supabase-server";
@@ -7,6 +8,26 @@ import {
   pickResourceFields,
   resources,
 } from "@/lib/admin-resource";
+import { slugify } from "@/lib/slug";
+
+async function uniqueSlug(
+  db: NonNullable<ReturnType<typeof getAdminSupabase>>,
+  table: "designs" | "categories",
+  source: string,
+  id?: string,
+) {
+  const base = slugify(source, table === "designs" ? "design" : "category");
+  let candidate = base;
+  for (let suffix = 2; suffix < 100; suffix += 1) {
+    let query = db.from(table).select("id").eq("slug", candidate);
+    if (id) query = query.neq("id", id);
+    const { data, error } = await query.maybeSingle();
+    if (error) throw error;
+    if (!data) return candidate;
+    candidate = `${base}-${suffix}`;
+  }
+  return `${base}-${randomUUID().slice(0, 8)}`;
+}
 
 async function authorized() {
   const supabase = await getSupabaseServer();
@@ -72,6 +93,17 @@ export async function POST(req: NextRequest, ctx: Context) {
     state.resource,
     input as Record<string, unknown>,
   );
+  if (state.resource === "designs" || state.resource === "categories") {
+    const source = state.resource === "designs" ? safe.title : safe.name;
+    try {
+      safe.slug = await uniqueSlug(state.db, state.resource, String(source || ""));
+    } catch (error) {
+      console.error("slug generation failed", error);
+      return NextResponse.json({ error: "Could not create a page link." }, { status: 500 });
+    }
+  }
+  if (state.resource === "designs" && typeof safe.description === "string")
+    safe.short_description = safe.description.trim().slice(0, 300);
   const parsed = state.config.schema.safeParse(safe);
   if (!parsed.success)
     return NextResponse.json(
@@ -109,6 +141,20 @@ export async function PUT(req: NextRequest, ctx: Context) {
     state.resource,
     input as Record<string, unknown>,
   );
+  if (
+    (state.resource === "designs" || state.resource === "categories") &&
+    (state.resource === "designs" ? safe.title : safe.name) !== undefined
+  ) {
+    const source = state.resource === "designs" ? safe.title : safe.name;
+    try {
+      safe.slug = await uniqueSlug(state.db, state.resource, String(source), id);
+    } catch (error) {
+      console.error("slug generation failed", error);
+      return NextResponse.json({ error: "Could not create a page link." }, { status: 500 });
+    }
+  }
+  if (state.resource === "designs" && typeof safe.description === "string")
+    safe.short_description = safe.description.trim().slice(0, 300);
   const parsed = state.config.schema.partial().safeParse(safe);
   if (!parsed.success || !Object.keys(safe).length)
     return NextResponse.json(
